@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<header>
+  <h1 data-i18n="title">My locker</h1>
+</header>
+<main>
+  <div class="group">
+    <label class="row switch">
+      <span data-i18n="enable">Enable</span>
+      <input type="checkbox" id="enabled">
+      <span aria-hidden="true"></span>
+    </label>
+    <label class="row"><span data-i18n="lang">Language</span> <select id="lang"></select></label>
+  </div>
+  <p id="message" role="status"></p>
+
+  <h2 data-i18n="character">Character</h2>
+  <section id="runner" class="item">
+    <div class="head">
+      <img id="runner-preview" alt="" hidden>
+      <div><strong data-i18n="runner">My runner</strong><small id="runner-state">Image d’origine</small></div>
+    </div>
+    <div class="actions">
+      <button id="runner-pick" data-i18n="runnerPick">Choose a skin</button>
+      <button id="runner-export" data-i18n="runnerExport">Export the template</button>
+      <button id="runner-remove" class="quiet" hidden data-i18n="remove">Remove</button>
+    </div>
+  </section>
+  <section id="blocky" class="item">
+    <div class="head"><div><strong data-i18n="blocky">Minecraft model</strong><small id="blocky-state">Coureur normal</small></div></div>
+    <div class="actions">
+      <button id="blocky-pick" data-i18n="blockyPick">Choose a 64 × 64 skin</button>
+      <button id="blocky-remove" class="quiet" hidden data-i18n="remove">Remove</button>
+    </div>
+  </section>
+
+  <h2 data-i18n="cape">Cape</h2>
+  <section id="cape" class="item">
+    <div class="head">
+      <img id="cape-preview" alt="" hidden>
+      <div><strong data-i18n="myCape">My cape</strong><small id="cape-state">Pas de cape</small></div>
+    </div>
+    <div class="actions">
+      <button id="cape-default" data-i18n="capeDefault">Default cape</button>
+      <button id="cape-pick" data-i18n="capePick">Choose an image</button>
+      <button id="cape-edit" hidden data-i18n="capeAdjust">Adjust</button>
+      <button id="cape-remove" class="quiet" hidden data-i18n="remove">Remove</button>
+    </div>
+  </section>
+
+  <h2 data-i18n="aura">Aura</h2>
+  <section id="aura" class="item">
+    <label class="row"><span data-i18n="style">Style</span> <select id="aura-style"><option value="" data-i18n="none">None</option></select></label>
+    <label class="row"><span data-i18n="colour">Colour</span> <input type="color" id="aura-color" value="#ffd98a"></label>
+  </section>
+
+  <h2 data-i18n="trail">Trail</h2>
+  <section id="trail" class="item">
+    <label class="row"><span data-i18n="style">Style</span> <select id="trail-style"><option value="" data-i18n="none">None</option></select></label>
+    <label class="row"><span data-i18n="colour">Colour</span> <input type="color" id="trail-color" value="#3fe0e6"></label>
+  </section>
+  <p id="empty" data-i18n="trailHint">The trail shows when your runner moves their legs.</p>
+
+  <h2 data-i18n="accessories">Accessories</h2>
+  <div id="list"></div>
+  <button id="refresh" class="row" data-i18n="otherTextures">Other textures</button>
+</main>
+<input type="file" id="file" accept="image/png" hidden>
+<script src="src/i18n.js"></script>
+<script src="src/cape.js"></script>
+<script src="src/aura.js"></script>
+<script src="src/trail.js"></script>
+<script src="popup.js"></script>
+</html>

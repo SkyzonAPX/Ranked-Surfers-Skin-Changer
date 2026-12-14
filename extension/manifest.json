@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Skins perso (Ranked Surfers)",
+  "version": "0.17.1",
+  "description": "Shows your own images and cosmetics on your character, on your screen only.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    {
+      "matches": ["https://rankedsurfers.com/game/releases/*/storm*"],
+      "js": ["src/core.js", "src/cape.js", "src/aura.js", "src/trail.js", "src/blocky.js", "src/page.js"],
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://rankedsurfers.com/game/releases/*/storm*"],
+      "js": ["src/release.js", "src/bridge.js"],
+      "all_frames": true
+    }
+  ]
+}

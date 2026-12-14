@@ -1,0 +1,8 @@
+# Private key and builds: never publish
+*.pem
+*.crx
+*.zip
+# Personal images and data extracted from the game
+skins/*.png
+skins/coureur-mesh.json
+docs/

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title data-i18n="editorTitle">Frame my cape</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="editor.css">
+<main class="editor">
+  <canvas id="stage" width="448" height="1024" tabindex="0" data-i18n-label="editorStage" aria-label="Cape frame: drag to move, scroll to zoom"></canvas>
+  <div class="tools">
+    <h1 data-i18n="editorTitle">Frame my cape</h1>
+    <p data-i18n="editorHint">Drag the image into place. Anything outside the frame is cropped.</p>
+    <label><span data-i18n="zoom">Zoom</span> <input type="range" id="zoom" min="0.2" max="5" step="0.01"></label>
+    <div class="actions">
+      <button id="cover" data-i18n="cover">Fill</button>
+      <button id="contain" data-i18n="contain">Whole image</button>
+      <button id="turn" data-i18n="turn">Rotate</button>
+      <button id="mirror" data-i18n="mirror">Mirror</button>
+    </div>
+    <label><span data-i18n="background">Background colour</span> <input type="color" id="back"></label>
+    <p data-i18n="shape">Shape on the runner:</p>
+    <canvas id="shape" width="180" height="300"></canvas>
+    <p id="message" role="status"></p>
+    <div class="actions">
+      <button id="save" class="primary" data-i18n="apply">Apply</button>
+      <button id="cancel" class="quiet" data-i18n="close">Close</button>
+    </div>
+  </div>
+</main>
+<script src="src/i18n.js"></script>
+<script src="src/cape.js"></script>
+<script src="editor.js"></script>
+</html>

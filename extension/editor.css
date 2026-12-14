@@ -1,0 +1,17 @@
+body { width: auto; }
+.editor { display: flex; gap: 20px; padding: 20px; align-items: flex-start; }
+#stage { height: min(680px, calc(100vh - 40px)); aspect-ratio: 448 / 1024; border-radius: 12px; border: 1px solid var(--line); cursor: grab; touch-action: none; }
+#stage:active { cursor: grabbing; }
+#stage:focus-visible { outline: 2px solid var(--blue); }
+.tools { flex: 1; display: grid; gap: 12px; }
+.tools h1 { font-size: 22px; }
+.tools p { color: var(--dim); }
+.tools label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tools input[type="range"] { flex: 1; accent-color: var(--blue); }
+.tools .actions { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.tools .actions > * { min-height: 34px; padding: 0 14px; border-radius: 8px; background: var(--group); }
+.tools .actions > *::before { display: none; }
+.tools .actions > .primary { background: var(--blue); color: #fff; font-weight: 600; }
+.tools .actions > .primary:hover { background: #3395ff; }
+#message { color: var(--green); }
+#shape { width: 120px; height: 200px; }

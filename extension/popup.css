@@ -1,0 +1,60 @@
+/* Apple-settings dark look: rounded groups, hairline-separated rows, system blue. */
+:root {
+  color-scheme: dark;
+  --bg: #000; --group: #1c1c1e; --fill: #2c2c2e; --line: #38383a; --text: #f5f5f7; --dim: #98989f;
+  --blue: #0a84ff; --green: #30d158; --red: #ff453a; --orange: #ff9f0a;
+}
+* { box-sizing: border-box; }
+body {
+  width: 360px; margin: 0; background: var(--bg); color: var(--text);
+  font: 13px/1.38 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p { margin: 0; }
+
+header { padding: 18px 16px 12px; }
+h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: 13px; font-weight: 400; color: var(--dim); padding: 8px 16px 0; }
+main { display: grid; gap: 8px; padding: 0 12px 16px; }
+
+.group, .item { background: var(--group); border-radius: 12px; overflow: hidden; }
+.row, .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 14px; }
+.head { justify-content: flex-start; }
+.head strong { display: block; font-size: 15px; font-weight: 600; }
+.head small { display: block; color: var(--dim); font-size: 12px; }
+.item.worn .head small { color: var(--green); }
+.item img { width: 48px; height: 48px; border-radius: 8px; background: var(--fill); object-fit: contain; }
+/* Inset hairline between rows, as in iOS lists. */
+.actions > *, .row + .row { position: relative; }
+.actions > *::before, .row + .row::before { content: ""; position: absolute; left: 14px; right: 0; top: 0; border-top: 1px solid var(--line); }
+
+button { font: inherit; font-size: 14px; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, select:focus-visible, input[type="color"]:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.actions { display: flex; flex-direction: column; }
+.actions > button { min-height: 42px; padding: 0 14px; text-align: left; }
+.actions > button:hover, button.row:hover { background: var(--fill); }
+.actions > button:active, button.row:active { background: var(--line); }
+.item button.quiet { color: var(--red); }
+button.row { width: 100%; background: var(--group); border-radius: 12px; }
+
+select { font: inherit; font-size: 14px; color: var(--text); background: var(--fill); border: 0; border-radius: 8px; padding: 5px 8px; min-width: 150px; cursor: pointer; }
+input[type="color"] { width: 44px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--line); border-radius: 7px; }
+
+/* iOS switch. */
+.switch { cursor: pointer; font-size: 15px; }
+.switch input { position: absolute; opacity: 0; }
+.switch span[aria-hidden] { flex: none; margin-left: auto; width: 51px; height: 31px; border-radius: 16px; background: #39393d; position: relative; transition: background .2s; }
+.switch span[aria-hidden]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.35); transition: transform .2s; }
+.switch input:checked + span[aria-hidden] { background: var(--green); }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+#message { padding: 10px 14px; border-radius: 12px; background: var(--group); color: var(--orange); }
+#message:empty, #list:empty { display: none; }
+#empty { color: var(--dim); font-size: 12px; padding: 0 16px; }
+#list { display: grid; gap: 8px; }
+main:has(#list:not(:empty)) #empty { display: none; }
+.item img[hidden], button[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
